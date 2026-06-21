@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}知识簇 — ReadWeave{% endblock %}
+{% block content %}
+<h1>知识簇</h1>
+
+{% if clusters %}
+<table>
+    <thead>
+        <tr><th>名称</th><th>文章数</th><th>未读</th><th>已读</th></tr>
+    </thead>
+    <tbody>
+    {% for c in clusters %}
+        <tr>
+            <td><a href="/ui/clusters/{{ c.id }}">{{ c.name }}</a></td>
+            <td>{{ c.article_count }}</td>
+            <td>{{ c.unread_count }}</td>
+            <td>{{ c.read_count }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>暂无知识簇</p>
+{% endif %}
+{% endblock %}

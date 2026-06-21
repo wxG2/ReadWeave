@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ cluster.name }} — ReadWeave{% endblock %}
+{% block content %}
+<h1>{{ cluster.name }}</h1>
+
+{% if cluster.summary %}
+<p>{{ cluster.summary }}</p>
+{% endif %}
+
+{% if cluster.concepts %}
+<section>
+    <h3>核心概念</h3>
+    <ul>
+    {% for concept in cluster.concepts %}
+        <li>{{ concept }}</li>
+    {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+<section>
+    <h3>🟡 未读文章 ({{ unread_articles|length }})</h3>
+    {% if unread_articles %}
+    <ul>
+    {% for a in unread_articles %}
+        <li><a href="/ui/articles/{{ a.id }}">{{ a.title or '(无标题)' }}</a></li>
+    {% endfor %}
+    </ul>
+    {% else %}
+    <p>无</p>
+    {% endif %}
+</section>
+
+<section>
+    <h3>✅ 已读文章 ({{ read_articles|length }})</h3>
+    {% if read_articles %}
+    <ul>
+    {% for a in read_articles %}
+        <li><a href="/ui/articles/{{ a.id }}">{{ a.title or '(无标题)' }}</a></li>
+    {% endfor %}
+    </ul>
+    {% else %}
+    <p>无</p>
+    {% endif %}
+</section>
+
+{% if cluster.topics %}
+<section>
+    <h3>主题标签</h3>
+    <p>{% for t in cluster.topics %}{{ t }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+</section>
+{% endif %}
+{% endblock %}

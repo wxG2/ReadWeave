@@ -240,3 +240,79 @@ def archive_article(request: Request, article_id: str) -> HTMLResponse:
         name="partials/status_actions.html",
         context={"article": article},
     )
+
+
+# ---------------------------------------------------------------------------
+# Clusters list and detail
+# ---------------------------------------------------------------------------
+
+
+@router.get("/clusters", response_class=HTMLResponse)
+def clusters_list(request: Request) -> HTMLResponse:
+    """Knowledge clusters list."""
+    graph = get_graph()
+    overlay_svc = get_overlay()
+    cluster_nodes = graph.nodes_of_kind("cluster")
+
+    clusters = []
+    for node in cluster_nodes:
+        cid = node["id"]
+        article_ids = graph.find_articles_in_cluster(cid)
+        overlay = overlay_svc.compute(cid)
+        clusters.append({
+            "id": cid,
+            "name": node.get("label", cid),
+            "article_count": len(article_ids),
+            "unread_count": len(overlay.unread_article_ids),
+            "read_count": len(overlay.read_article_ids),
+        })
+
+    return templates.TemplateResponse(
+        request=request,
+        name="clusters.html",
+        context={"clusters": clusters},
+    )
+
+
+@router.get("/clusters/{cluster_id}", response_class=HTMLResponse)
+def cluster_detail(request: Request, cluster_id: str) -> HTMLResponse:
+    """Cluster detail with read-status overlay."""
+    graph = get_graph()
+    node = graph.get_node(cluster_id)
+    if node is None or node.get("kind") != "cluster":
+        raise HTTPException(status_code=404, detail="Cluster not found")
+
+    overlay_svc = get_overlay()
+    repo = get_repository()
+
+    article_ids = graph.find_articles_in_cluster(cluster_id)
+    overlay = overlay_svc.compute(cluster_id)
+
+    # Build article lookup
+    def _get_articles(ids: list[str]) -> list:
+        results = []
+        for aid in ids:
+            art = repo.get(aid)
+            if art:
+                results.append(art)
+        return results
+
+    unread_articles = _get_articles(overlay.unread_article_ids)
+    read_articles = _get_articles(overlay.read_article_ids)
+
+    return templates.TemplateResponse(
+        request=request,
+        name="cluster_detail.html",
+        context={
+            "cluster": {
+                "id": cluster_id,
+                "name": node.get("label", cluster_id),
+                "summary": node.get("summary", ""),
+                "concepts": node.get("concepts", []),
+                "topics": node.get("topics", []),
+            },
+            "unread_articles": unread_articles,
+            "read_articles": read_articles,
+            "article_count": len(article_ids),
+        },
+    )
