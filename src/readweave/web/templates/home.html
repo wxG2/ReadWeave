@@ -1,6 +1,54 @@
 {% extends "base.html" %}
 {% block title %}ReadWeave — 首页{% endblock %}
 {% block content %}
-<h1>ReadWeave</h1>
-<p>本地知识图谱阅读管理</p>
+<section>
+    <h2>提交文章</h2>
+    <form hx-post="/ui/ingest" hx-target="#ingest-result" hx-swap="outerHTML">
+        <fieldset role="group">
+            <input type="url" name="url" placeholder="粘贴微信公众号文章链接..." required>
+            <button type="submit">提交</button>
+        </fieldset>
+    </form>
+    <div id="ingest-result"></div>
+</section>
+
+<section>
+    <h2>最近文章</h2>
+    {% if articles %}
+    <table>
+        <thead><tr><th>标题</th><th>状态</th><th>时间</th></tr></thead>
+        <tbody>
+        {% for a in articles %}
+        <tr>
+            <td><a href="/ui/articles/{{ a.id }}">{{ a.title or '(无标题)' }}</a></td>
+            <td>{% if a.status == 'indexed' %}🟡{% elif a.status == 'read' %}✅{% elif a.status == 'archived' %}📦{% else %}⏳{% endif %}</td>
+            <td>{{ a.captured_at.strftime('%m-%d %H:%M') if a.captured_at else '-' }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>暂无文章</p>
+    {% endif %}
+</section>
+
+<section>
+    <h2>知识簇</h2>
+    {% if clusters %}
+    <table>
+        <thead><tr><th>名称</th><th>文章数</th><th>未读</th></tr></thead>
+        <tbody>
+        {% for c in clusters %}
+        <tr>
+            <td><a href="/ui/clusters/{{ c.id }}">{{ c.name }}</a></td>
+            <td>{{ c.article_count }}</td>
+            <td>{{ c.unread_count }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>暂无知识簇</p>
+    {% endif %}
+</section>
 {% endblock %}

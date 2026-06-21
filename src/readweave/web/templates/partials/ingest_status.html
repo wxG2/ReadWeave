@@ -1,0 +1,13 @@
+{% if status == "processing" %}
+<article id="ingest-result" hx-get="/ui/ingest-status/{{ article_id }}" hx-trigger="every 2s" hx-swap="outerHTML">
+    <p aria-busy="true">正在处理文章...</p>
+</article>
+{% elif status == "failed" %}
+<article id="ingest-result">
+    <p><mark>处理失败</mark>：{{ error }}</p>
+</article>
+{% elif status == "done" %}
+<article id="ingest-result">
+    <p>✅ 文章已入库：<a href="/ui/articles/{{ article.id }}">{{ article.title }}</a></p>
+</article>
+{% endif %}
