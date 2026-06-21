@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p /Users/weixiang/ReadWeave/.claude/agents)",
+      "WebSearch",
+      "Bash(uv --version)",
+      "Bash(echo \"uv: $\\(uv --version 2>&1\\)\")",
+      "Read(//Users/weixiang/.local/bin/**)",
+      "Read(//opt/homebrew/bin/**)",
+      "Read(//usr/local/bin/**)",
+      "Read(//Users/weixiang/.cargo/bin/**)",
+      "Bash(command -v uvx)",
+      "Bash(curl -LsSf https://astral.sh/uv/install.sh)",
+      "Bash(sh)"
+    ],
+    "additionalDirectories": [
+      "/Users/weixiang/ReadWeave/.claude"
+    ]
+  }
+}

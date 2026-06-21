@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual env
+.venv/
+venv/
+
+# uv
+uv.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Environment
+.env
+
+# Runtime data (gitignored by design)
+data/readweave.db
+data/chroma/
+data/graph.json
+
+# Vault raw sources (large, user-specific)
+vault/raw/articles/*.html
+
+# Keep directory structure
+!vault/raw/articles/.gitkeep
+!vault/wiki/articles/.gitkeep
+!vault/wiki/clusters/.gitkeep
+!vault/wiki/concepts/.gitkeep
+!data/.gitkeep
