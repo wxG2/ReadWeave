@@ -3,6 +3,7 @@
 from fastapi import FastAPI
 
 from readweave.api.routers import articles, clusters, graph, ingest
+from readweave.web.router import router as web_router
 
 
 def create_app() -> FastAPI:
@@ -21,6 +22,7 @@ def create_app() -> FastAPI:
     app.include_router(articles.router)
     app.include_router(clusters.router)
     app.include_router(graph.router)
+    app.include_router(web_router, prefix="/ui")
 
     return app
 
