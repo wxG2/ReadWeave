@@ -1,0 +1,212 @@
+{
+  "main": {
+    "id": "212bc525dd7eac7f",
+    "type": "split",
+    "children": [
+      {
+        "id": "8f6727986ceab580",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "63036664cededc9d",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "关系图谱"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "f8bfacace34395df",
+    "type": "split",
+    "children": [
+      {
+        "id": "579113dccf43b74e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "2d96c853042beb8f",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "aef66a04a46df934",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "09d20ca2d6cc2df7",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "41b9c4119c2ebb32",
+    "type": "split",
+    "children": [
+      {
+        "id": "0c3966069f032001",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "54a564eb235beaee",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "反向链接"
+            }
+          },
+          {
+            "id": "826f2ae19b959c9a",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "出链"
+            }
+          },
+          {
+            "id": "b1395439e7972aaf",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "f4d3eb3821ff67e3",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "b143f1dba1f6767f",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "63036664cededc9d",
+  "lastOpenFiles": [
+    "wiki/index.md",
+    "wiki/clusters/生成式人工智能---计算机视觉---和弦控制场-(chord-control-field,-ccf).md",
+    "wiki/clusters/脑机接口-(bci)---神经流形几何---intrinsic-manifold-(内在流形).md",
+    "wiki/clusters/脑机接口-(bci)---多模态大模型---brain-tokenizer.md",
+    "wiki/clusters/具身智能---世界模型---具身世界模型-(embodied-world-model).md",
+    "wiki/clusters/具身智能---机器人控制---world-action-model-(wam).md",
+    "wiki/articles/307b4724d964bd523fbcc623d7536c6b9db4c93a16aa72e061a2803c53b89ee7.md",
+    "wiki/log.md",
+    "wiki/concepts/测试时计算-(test-time-computation).md",
+    "wiki/concepts/具身世界模型-(embodied-world-model).md",
+    "wiki/concepts/intrinsic-manifold-(内在流形).md",
+    "wiki/concepts/bqa数据集.md",
+    "wiki/concepts/多任务协同效应.md",
+    "wiki/concepts/离散扩散范式.md",
+    "wiki/concepts/brain-tokenizer.md",
+    "wiki/articles/2033e5227b2b0bac031eda22d78bc7f5bd32de7057e8e64b237b400435fdfdd3.md",
+    "wiki/concepts/flow-matching.md",
+    "wiki/concepts/action-chunking.md",
+    "wiki/concepts/inverse-dynamics-model.md",
+    "wiki/concepts/latent-space-representation.md",
+    "wiki/concepts/visual-language-action-(vla)-model.md",
+    "wiki/concepts/world-action-model-(wam).md",
+    "raw/articles/307b4724d964bd523fbcc623d7536c6b9db4c93a16aa72e061a2803c53b89ee7.html",
+    "wiki/concepts/data-flywheel-(数据飞轮).md",
+    "wiki/concepts/ego-centric-data.md",
+    "wiki/concepts/模态特定监督掩码-(modality-specific-supervision-masks).md",
+    "wiki/articles/d57e77f2896cc5c7eb02d411b14fbddea26aaaf6c208f447bcc5936271f995a7.md",
+    "raw/articles/d57e77f2896cc5c7eb02d411b14fbddea26aaaf6c208f447bcc5936271f995a7.html",
+    "raw/articles/cd84187119e914c0132875bc1401a8f5016ebc74c04d6a8d55a01cbd5b2253c9.html",
+    "raw/articles/2033e5227b2b0bac031eda22d78bc7f5bd32de7057e8e64b237b400435fdfdd3.html"
+  ]
+}

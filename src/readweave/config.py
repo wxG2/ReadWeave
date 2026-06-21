@@ -15,8 +15,8 @@ class Settings(BaseSettings):
 
     # LLM
     dashscope_api_key: str = ""
-    dashscope_llm_model: str = "qwen-max"
-    dashscope_turbo_model: str = "qwen-turbo"
+    dashscope_llm_model: str = "qwen3.6-flash"
+    dashscope_turbo_model: str = "qwen3.6-flash"
 
     # Embedding
     embedding_model: str = "BAAI/bge-small-zh-v1.5"

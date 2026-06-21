@@ -40,6 +40,4 @@ class TestArticlesUI:
             mock_repo.return_value.list_articles.return_value = []
             resp = client.get("/ui/articles?status=read")
         assert resp.status_code == 200
-        mock_repo.return_value.list_articles.assert_called_with(
-            status="read", cluster_id=None
-        )
+        mock_repo.return_value.list_articles.assert_called_with(status="read", cluster_id=None)

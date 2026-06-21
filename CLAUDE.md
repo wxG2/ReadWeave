@@ -348,8 +348,8 @@ All tunable values live in `Settings` (pydantic-settings). Environment variables
 
 ```
 DASHSCOPE_API_KEY       # required
-DASHSCOPE_LLM_MODEL     # default: qwen-max
-DASHSCOPE_TURBO_MODEL   # default: qwen-turbo (for entity extraction)
+DASHSCOPE_LLM_MODEL     # default: qwen3.6-flash
+DASHSCOPE_TURBO_MODEL   # default: qwen3.6-flash (for entity extraction)
 EMBEDDING_MODEL         # default: BAAI/bge-small-zh-v1.5
 TOP_K_SIMILAR           # default: 5
 VAULT_PATH              # default: ./vault

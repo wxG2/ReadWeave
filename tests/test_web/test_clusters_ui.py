@@ -1,6 +1,6 @@
 """Test clusters UI."""
 
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
@@ -12,8 +12,10 @@ client = TestClient(app)
 
 class TestClustersUI:
     def test_clusters_list_returns_200(self) -> None:
-        with patch("readweave.web.router.get_graph") as mock_graph, \
-             patch("readweave.web.router.get_overlay") as mock_overlay:
+        with (
+            patch("readweave.web.router.get_graph") as mock_graph,
+            patch("readweave.web.router.get_overlay") as mock_overlay,
+        ):
             mock_graph.return_value.nodes_of_kind.return_value = [
                 {"id": "c1", "label": "AI Cluster", "kind": "cluster"}
             ]
@@ -33,12 +35,18 @@ class TestClustersUI:
             title="Article One",
             status="indexed",
         )
-        with patch("readweave.web.router.get_graph") as mock_graph, \
-             patch("readweave.web.router.get_overlay") as mock_overlay, \
-             patch("readweave.web.router.get_repository") as mock_repo:
+        with (
+            patch("readweave.web.router.get_graph") as mock_graph,
+            patch("readweave.web.router.get_overlay") as mock_overlay,
+            patch("readweave.web.router.get_repository") as mock_repo,
+        ):
             mock_graph.return_value.get_node.return_value = {
-                "id": "c1", "label": "AI Cluster", "kind": "cluster",
-                "summary": "About AI", "topics": [], "concepts": ["LLM"],
+                "id": "c1",
+                "label": "AI Cluster",
+                "kind": "cluster",
+                "summary": "About AI",
+                "topics": [],
+                "concepts": ["LLM"],
             }
             mock_graph.return_value.find_articles_in_cluster.return_value = ["a1"]
             mock_overlay.return_value.compute.return_value = ReadStatusOverlay(

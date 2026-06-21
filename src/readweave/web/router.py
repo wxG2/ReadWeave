@@ -13,7 +13,7 @@ from fastapi.templating import Jinja2Templates
 from readweave.api.deps import get_graph, get_overlay, get_pipeline, get_repository
 from readweave.config import settings
 from readweave.ingest.url_utils import canonicalize_url, make_article_id
-from readweave.models import PIPELINE_STATUSES, KnowledgeCluster
+from readweave.models import PIPELINE_STATUSES, Article, KnowledgeCluster
 from readweave.notes.vault_writer import VaultWriter
 
 logger = logging.getLogger(__name__)
@@ -131,7 +131,11 @@ def ingest_status(request: Request, article_id: str) -> HTMLResponse:
 def articles_list(request: Request, status: str | None = None) -> HTMLResponse:
     """Articles list with optional status filter."""
     repo = get_repository()
-    filter_status = status if status in ("indexed", "read", "archived") else None
+    from readweave.models import ArticleStatus
+
+    filter_status: ArticleStatus | None = (
+        status if status in ("indexed", "read", "archived") else None  # type: ignore[assignment]
+    )
     articles = repo.list_articles(status=filter_status, cluster_id=None)
     # Sort by captured_at descending
     articles.sort(key=lambda a: a.captured_at or a.updated_at or "", reverse=True)
@@ -259,13 +263,15 @@ def clusters_list(request: Request) -> HTMLResponse:
         cid = node["id"]
         article_ids = graph.find_articles_in_cluster(cid)
         overlay = overlay_svc.compute(cid)
-        clusters.append({
-            "id": cid,
-            "name": node.get("label", cid),
-            "article_count": len(article_ids),
-            "unread_count": len(overlay.unread_article_ids),
-            "read_count": len(overlay.read_article_ids),
-        })
+        clusters.append(
+            {
+                "id": cid,
+                "name": node.get("label", cid),
+                "article_count": len(article_ids),
+                "unread_count": len(overlay.unread_article_ids),
+                "read_count": len(overlay.read_article_ids),
+            }
+        )
 
     return templates.TemplateResponse(
         request=request,
@@ -289,7 +295,7 @@ def cluster_detail(request: Request, cluster_id: str) -> HTMLResponse:
     overlay = overlay_svc.compute(cluster_id)
 
     # Build article lookup
-    def _get_articles(ids: list[str]) -> list:
+    def _get_articles(ids: list[str]) -> list[Article]:
         results = []
         for aid in ids:
             art = repo.get(aid)

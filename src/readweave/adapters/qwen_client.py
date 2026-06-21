@@ -52,6 +52,7 @@ class QwenClient:
                 {"role": "user", "content": prompt},
             ],
             response_format={"type": "json_object"},
+            extra_body={"enable_thinking": False},
         )
         content = response.choices[0].message.content
         if content is None:

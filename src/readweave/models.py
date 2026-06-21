@@ -3,7 +3,7 @@
 from datetime import date, datetime
 from typing import Literal, TypeAlias
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 # ---------------------------------------------------------------------------
 # Article status lifecycle
@@ -91,6 +91,13 @@ class NoteData(BaseModel):
     entities: list[str] = Field(default_factory=list)
     why_it_matters: str = ""
     questions_to_explore: list[str] = Field(default_factory=list)
+
+    @field_validator("summary", "why_it_matters", mode="before")
+    @classmethod
+    def _coerce_list_to_str(cls, v: object) -> object:
+        if isinstance(v, list):
+            return "".join(str(item) for item in v)
+        return v
 
 
 class EntityNode(BaseModel):

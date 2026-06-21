@@ -19,16 +19,16 @@ _SUMMARIZE_PROMPT = """你是一个专业的阅读笔记助手。请分析以下
 文章正文：
 {text}
 
-请以 JSON 格式输出，包含以下字段：
-- summary: 3句话的文章摘要
-- key_points: 关键要点列表（3-7个）
-- concepts: 文章涉及的核心概念列表，每个概念包含 name 和 explanation
-- topics: 文章主题标签列表（2-5个）
-- entities: 文章提到的实体名称列表（人名、组织、技术、产品等）
-- why_it_matters: 1-2句话说明这篇文章的意义
-- questions_to_explore: 值得深入探索的问题列表（2-4个）
+请以 JSON 格式输出，严格遵循以下 schema：
+- summary (string): 文章摘要，一个完整的字符串（不是列表），3句话合并为一段
+- key_points (array of string): 关键要点，3-7个字符串
+- concepts (array of object): 核心概念，每个对象包含 "name"(string) 和 "explanation"(string)
+- topics (array of string): 主题标签，2-5个
+- entities (array of string): 实体名称（人名、组织、技术、产品等）
+- why_it_matters (string): 1-2句话说明意义，一个完整的字符串
+- questions_to_explore (array of string): 值得深入探索的问题，2-4个
 
-请确保输出为有效的 JSON 格式。"""
+注意：summary 和 why_it_matters 必须是单个字符串，不是数组。"""
 
 
 class Summarizer:
