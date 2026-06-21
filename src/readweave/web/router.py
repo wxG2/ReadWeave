@@ -184,6 +184,71 @@ def _regenerate_cluster_pages(article_id: str) -> None:
         writer.write_cluster_page(cluster, overlay, article_titles)
 
 
+def _parse_note_sections(note_path: str | None) -> dict[str, str | list[str]]:
+    """Parse a vault article note into display sections."""
+    empty: dict[str, str | list[str]] = {
+        "summary": "",
+        "key_points": [],
+        "concepts": [],
+        "why_it_matters": "",
+        "questions": [],
+    }
+    if not note_path:
+        return empty
+
+    file_path = Path(note_path)
+    if not file_path.exists():
+        return empty
+
+    content = file_path.read_text(encoding="utf-8")
+
+    # Strip YAML frontmatter
+    if content.startswith("---"):
+        end = content.find("---", 3)
+        if end != -1:
+            content = content[end + 3:].strip()
+
+    sections: dict[str, str | list[str]] = dict(empty)
+    current_section = ""
+    current_lines: list[str] = []
+
+    for line in content.split("\n"):
+        if line.startswith("## "):
+            if current_section and current_lines:
+                sections = _assign_section(sections, current_section, current_lines)
+            current_section = line[3:].strip()
+            current_lines = []
+        else:
+            current_lines.append(line)
+
+    if current_section and current_lines:
+        sections = _assign_section(sections, current_section, current_lines)
+
+    return sections
+
+
+def _assign_section(
+    sections: dict[str, str | list[str]], heading: str, lines: list[str]
+) -> dict[str, str | list[str]]:
+    """Map a markdown heading to a note section."""
+    text = "\n".join(lines).strip()
+    bullet_items = [l.lstrip("- ").strip() for l in lines if l.strip().startswith("- ")]
+
+    match heading:
+        case "Summary":
+            sections["summary"] = text
+        case "Key Points":
+            sections["key_points"] = bullet_items
+        case "Concepts":
+            sections["concepts"] = bullet_items
+        case "Why It Matters":
+            sections["why_it_matters"] = text
+        case "Questions to Explore":
+            sections["questions"] = bullet_items
+
+    return sections
+
+
 @router.get("/articles/{article_id}", response_class=HTMLResponse)
 def article_detail(request: Request, article_id: str) -> HTMLResponse:
     """Article detail page."""
@@ -205,6 +270,8 @@ def article_detail(request: Request, article_id: str) -> HTMLResponse:
     entities = [n for n in neighbors if n.get("kind") in ("entity", "technology", "person", "org")]
     related = [n for n in neighbors if n.get("kind") == "article"]
 
+    note_sections = _parse_note_sections(article.note_path)
+
     return templates.TemplateResponse(
         request=request,
         name="article_detail.html",
@@ -214,6 +281,7 @@ def article_detail(request: Request, article_id: str) -> HTMLResponse:
             "concepts": concepts,
             "entities": entities,
             "related": related,
+            "note": note_sections,
         },
     )
 

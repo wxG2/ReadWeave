@@ -14,6 +14,53 @@
     {% include "partials/status_actions.html" %}
 </div>
 
+{% if note.summary %}
+<section>
+    <h3>摘要</h3>
+    <p>{{ note.summary }}</p>
+</section>
+{% endif %}
+
+{% if note.key_points %}
+<section>
+    <h3>关键要点</h3>
+    <ul>
+    {% for point in note.key_points %}
+        <li>{{ point }}</li>
+    {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+{% if note.concepts %}
+<section>
+    <h3>核心概念</h3>
+    <ul>
+    {% for concept in note.concepts %}
+        <li>{{ concept }}</li>
+    {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+{% if note.why_it_matters %}
+<section>
+    <h3>为什么重要</h3>
+    <p>{{ note.why_it_matters }}</p>
+</section>
+{% endif %}
+
+{% if note.questions %}
+<section>
+    <h3>值得探索的问题</h3>
+    <ul>
+    {% for q in note.questions %}
+        <li>{{ q }}</li>
+    {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
 {% if clusters %}
 <section>
     <h3>所属知识簇</h3>
@@ -25,20 +72,9 @@
 </section>
 {% endif %}
 
-{% if concepts %}
-<section>
-    <h3>相关概念</h3>
-    <ul>
-    {% for c in concepts %}
-        <li>{{ c.get('label', c['id']) }}</li>
-    {% endfor %}
-    </ul>
-</section>
-{% endif %}
-
 {% if entities %}
 <section>
-    <h3>实体</h3>
+    <h3>相关实体</h3>
     <ul>
     {% for e in entities %}
         <li>{{ e.get('label', e['id']) }}</li>
