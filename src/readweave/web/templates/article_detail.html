@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} — ReadWeave{% endblock %}
+{% block content %}
+<hgroup>
+    <h1>{{ article.title or '(无标题)' }}</h1>
+    <p>
+        {% if article.account %}{{ article.account }} · {% endif %}
+        {{ article.captured_at.strftime('%Y-%m-%d %H:%M') if article.captured_at else '' }}
+        · <a href="{{ article.original_url }}" target="_blank">原文链接</a>
+    </p>
+</hgroup>
+
+<div id="status-actions">
+    {% include "partials/status_actions.html" %}
+</div>
+
+{% if clusters %}
+<section>
+    <h3>所属知识簇</h3>
+    <ul>
+    {% for c in clusters %}
+        <li><a href="/ui/clusters/{{ c.id }}">{{ c.name }}</a></li>
+    {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+{% if concepts %}
+<section>
+    <h3>相关概念</h3>
+    <ul>
+    {% for c in concepts %}
+        <li>{{ c.get('label', c['id']) }}</li>
+    {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+{% if entities %}
+<section>
+    <h3>实体</h3>
+    <ul>
+    {% for e in entities %}
+        <li>{{ e.get('label', e['id']) }}</li>
+    {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+{% if related %}
+<section>
+    <h3>相关文章</h3>
+    <ul>
+    {% for r in related %}
+        <li><a href="/ui/articles/{{ r['id'] }}">{{ r.get('label', r['id']) }}</a></li>
+    {% endfor %}
+    </ul>
+</section>
+{% endif %}
+{% endblock %}

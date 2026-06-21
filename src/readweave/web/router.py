@@ -6,13 +6,15 @@ import logging
 import threading
 from pathlib import Path
 
-from fastapi import APIRouter, Form, Request
+from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
 from readweave.api.deps import get_graph, get_overlay, get_pipeline, get_repository
+from readweave.config import settings
 from readweave.ingest.url_utils import canonicalize_url, make_article_id
-from readweave.models import PIPELINE_STATUSES
+from readweave.models import PIPELINE_STATUSES, KnowledgeCluster
+from readweave.notes.vault_writer import VaultWriter
 
 logger = logging.getLogger(__name__)
 
@@ -140,4 +142,101 @@ def articles_list(request: Request, status: str | None = None) -> HTMLResponse:
             "articles": articles,
             "current_status": status or "all",
         },
+    )
+
+
+# ---------------------------------------------------------------------------
+# Article detail and status actions
+# ---------------------------------------------------------------------------
+
+
+def _regenerate_cluster_pages(article_id: str) -> None:
+    """Re-render cluster pages containing this article."""
+    graph = get_graph()
+    overlay_svc = get_overlay()
+    repo = get_repository()
+    writer = VaultWriter(settings.wiki_path)
+
+    cluster_ids = graph.find_clusters_for_article(article_id)
+    for cid in cluster_ids:
+        node = graph.get_node(cid)
+        if node is None:
+            continue
+        article_ids = graph.find_articles_in_cluster(cid)
+        cluster = KnowledgeCluster(
+            id=cid,
+            name=node.get("label", cid),
+            summary=node.get("summary", ""),
+            topics=node.get("topics", []),
+            concepts=node.get("concepts", []),
+            article_ids=article_ids,
+        )
+        overlay = overlay_svc.compute(cid)
+        article_titles: dict[str, str] = {}
+        for aid in article_ids:
+            art = repo.get(aid)
+            if art:
+                article_titles[aid] = art.title
+        writer.write_cluster_page(cluster, overlay, article_titles)
+
+
+@router.get("/articles/{article_id}", response_class=HTMLResponse)
+def article_detail(request: Request, article_id: str) -> HTMLResponse:
+    """Article detail page."""
+    repo = get_repository()
+    article = repo.get(article_id)
+    if article is None:
+        raise HTTPException(status_code=404, detail="Article not found")
+
+    graph = get_graph()
+    cluster_ids = graph.find_clusters_for_article(article_id)
+    clusters: list[dict[str, str]] = []
+    for cid in cluster_ids:
+        cnode = graph.get_node(cid)
+        if cnode:
+            clusters.append({"id": cid, "name": cnode.get("label", cid)})
+
+    neighbors = graph.neighbors(article_id, max_hops=1)
+    concepts = [n for n in neighbors if n.get("kind") == "concept"]
+    entities = [n for n in neighbors if n.get("kind") in ("entity", "technology", "person", "org")]
+    related = [n for n in neighbors if n.get("kind") == "article"]
+
+    return templates.TemplateResponse(
+        request=request,
+        name="article_detail.html",
+        context={
+            "article": article,
+            "clusters": clusters,
+            "concepts": concepts,
+            "entities": entities,
+            "related": related,
+        },
+    )
+
+
+@router.post("/articles/{article_id}/mark-read", response_class=HTMLResponse)
+def mark_read(request: Request, article_id: str) -> HTMLResponse:
+    """Mark article as read via htmx."""
+    repo = get_repository()
+    repo.update_status(article_id, "read")
+    _regenerate_cluster_pages(article_id)
+    article = repo.get(article_id)
+    return templates.TemplateResponse(
+        request=request,
+        name="partials/status_actions.html",
+        context={"article": article},
+    )
+
+
+@router.post("/articles/{article_id}/archive", response_class=HTMLResponse)
+def archive_article(request: Request, article_id: str) -> HTMLResponse:
+    """Archive article via htmx."""
+    repo = get_repository()
+    repo.update_status(article_id, "archived")
+    _regenerate_cluster_pages(article_id)
+    article = repo.get(article_id)
+    return templates.TemplateResponse(
+        request=request,
+        name="partials/status_actions.html",
+        context={"article": article},
     )

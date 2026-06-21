@@ -1,0 +1,11 @@
+<fieldset role="group">
+    {% if article.status in ('indexed', 'unread') %}
+        <button hx-post="/ui/articles/{{ article.id }}/mark-read" hx-target="#status-actions" hx-swap="innerHTML">标记已读</button>
+        <button hx-post="/ui/articles/{{ article.id }}/archive" hx-target="#status-actions" hx-swap="innerHTML" class="secondary">归档</button>
+    {% elif article.status == 'read' %}
+        <span>已读</span>
+        <button hx-post="/ui/articles/{{ article.id }}/archive" hx-target="#status-actions" hx-swap="innerHTML" class="secondary">归档</button>
+    {% elif article.status == 'archived' %}
+        <span>已归档</span>
+    {% endif %}
+</fieldset>
