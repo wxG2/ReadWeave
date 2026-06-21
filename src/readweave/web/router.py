@@ -123,3 +123,21 @@ def ingest_status(request: Request, article_id: str) -> HTMLResponse:
             "article": article,
         },
     )
+
+
+@router.get("/articles", response_class=HTMLResponse)
+def articles_list(request: Request, status: str | None = None) -> HTMLResponse:
+    """Articles list with optional status filter."""
+    repo = get_repository()
+    filter_status = status if status in ("indexed", "read", "archived") else None
+    articles = repo.list_articles(status=filter_status, cluster_id=None)
+    # Sort by captured_at descending
+    articles.sort(key=lambda a: a.captured_at or a.updated_at or "", reverse=True)
+    return templates.TemplateResponse(
+        request=request,
+        name="articles.html",
+        context={
+            "articles": articles,
+            "current_status": status or "all",
+        },
+    )
